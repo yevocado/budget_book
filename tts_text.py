@@ -75,6 +75,8 @@ def _number(m: re.Match, word: str) -> str:
         spoken = "유" if raw == "6" else "시"  # 유월, 시월
     else:
         spoken = sino(int(raw))
+    if raw == "1" and big.startswith("만"):
+        spoken = ""  # 1만 -> 만 (1억·1조는 일억·일조 그대로)
     spoken += big
     if pct:
         spoken += "퍼센트"
