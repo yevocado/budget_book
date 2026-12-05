@@ -17,7 +17,7 @@ from pathlib import Path
 DIG = "영일이삼사오육칠팔구"
 NATIVE_ONES = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"]
 NATIVE_TENS = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"]
-NATIVE_UNITS = ("개", "명", "곳", "가지", "번", "시", "살", "마리", "잔", "장", "권", "대", "군데", "사람")
+NATIVE_UNITS = ("개", "명", "곳", "가지", "번", "시", "살", "마리", "잔", "장", "권", "군데", "사람")
 PRON = {}
 _p = Path(__file__).parent / "assets" / "pronunciation.json"
 if _p.exists():
@@ -88,6 +88,9 @@ def _number(m: re.Match, word: str) -> str:
 
 
 def tts_word(word: str) -> str:
+    m = re.match(r"^(\d+)대(\d+)(.*)$", word)
+    if m:  # 2대1 -> 이대일 (스코어·표결은 한자어)
+        return sino(int(m.group(1))) + "대" + sino(int(m.group(2))) + m.group(3)
     m = re.match(r"^(.*?)([A-Za-z]+)-(\d+(?:\.\d+)?)(.*)$", word)
     if m and m.group(2) in PRON:  # GPT-6.2 -> 지피티 육점이 (발음 사전에 있는 모델명만)
         pre, name, ver, post = m.groups()
