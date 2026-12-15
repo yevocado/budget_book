@@ -97,6 +97,9 @@ def tts_word(word: str) -> str:
         a, _, b = ver.partition(".")
         spoken = sino(int(a)) + ("점" + "".join(DIG[int(c)] for c in b) if b else "")
         return pre + PRON[name] + spoken + post
+    m = re.match(r"^([A-Za-z]+\d+)(.*)$", word)
+    if m and m.group(1) in PRON:  # G20 -> 지이십 (발음 사전에 통째로 있는 이름만)
+        return PRON[m.group(1)] + m.group(2)
     if re.search(r"[A-Za-z]-?\d", word):  # iOS27, K2.6 같은 이름은 그대로
         return word
     for k, v in sorted(PRON.items(), key=lambda kv: -len(kv[0])):
